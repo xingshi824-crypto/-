@@ -1,0 +1,226 @@
+:root {
+  color-scheme: dark;
+  font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  background: #080a0d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 42%, #1a1e24 0, #0b0e12 48%, #050608 100%);
+}
+
+#app {
+  position: relative;
+  isolation: isolate;
+}
+
+#camera {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.status {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(88vw, 620px);
+  min-height: 34px;
+  padding: 8px 14px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+  background: rgba(10, 12, 16, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+  transition: opacity 240ms ease, transform 240ms ease;
+  pointer-events: none;
+}
+
+.status.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -8px);
+}
+
+.status.is-error {
+  color: #ffe7df;
+  background: rgba(72, 15, 10, 0.78);
+  border-color: rgba(255, 114, 82, 0.34);
+}
+
+.status-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  background: #d6f2e2;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(176, 255, 213, 0.8);
+}
+
+.status.is-loading .status-dot {
+  animation: pulse 900ms ease-in-out infinite alternate;
+}
+
+.status.is-error .status-dot {
+  background: #ff785c;
+  box-shadow: 0 0 12px rgba(255, 98, 73, 0.7);
+}
+
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  color: rgba(255, 255, 255, 0.86);
+  background: rgba(12, 15, 20, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 16px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(18px);
+  transform: translateX(-50%);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+#app.is-running .controls {
+  opacity: 0.2;
+  transform: translate(-50%, 10px);
+}
+
+#app.is-running .controls:hover,
+#app.is-running .controls:focus-within {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+button {
+  appearance: none;
+  min-height: 38px;
+  padding: 0 15px;
+  color: rgba(255, 255, 255, 0.9);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+button.primary {
+  color: #111418;
+  font-weight: 650;
+  background: #f0eadc;
+  border-color: transparent;
+}
+
+button.primary:hover {
+  background: #fffaf0;
+}
+
+.smoothing-control {
+  display: grid;
+  grid-template-columns: auto 92px;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  width: 92px;
+  accent-color: #efe8d7;
+  cursor: pointer;
+}
+
+noscript {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.38;
+    transform: scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 680px) {
+  .controls {
+    width: calc(100% - 24px);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .smoothing-control {
+    flex: 1 1 100%;
+    grid-template-columns: auto minmax(110px, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
